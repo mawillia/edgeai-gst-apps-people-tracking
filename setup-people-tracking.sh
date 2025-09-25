@@ -32,8 +32,7 @@
 
 cd $(dirname $0)
 WGET="wget --proxy off"
-URL_MODEL_9_1="http://software-dl.ti.com/jacinto7/esd/modelzoo/09_01_00/modelartifacts/AM62A/8bits/od-8220_onnxrt_coco_edgeai-mmdet_yolox_s_lite_640x640_20220221_model_onnx.tar.gz"
-
+URL_MODEL="https://software-dl.ti.com/jacinto7/esd/modelzoo/10_01_00/modelartifacts/AM62A/8bits/od-8220_onnxrt_coco_edgeai-mmdet_yolox_s_lite_640x640_20220221_model_onnx.tar.gz"
 
 
 # download and setup model artifacts
@@ -43,7 +42,7 @@ else
   if [  -f od-8220_onnxrt_coco_edgeai-mmdet_yolox_s_lite_640x640_20220221_model_onnx.tar.gz ] ; then 
     echo "model is already downloaded"
   else
-    $WGET $URL_MODEL_9_1
+    $WGET $URL_MODEL
     if [ "$?" -ne "0" ]; then
 		  echo "Failed to download model; check proxy settings/environment variables. Alternatively, download the model on a PC and transfer to this directory"
     else
