@@ -75,19 +75,20 @@ class PathDraw:
         return self.draw_circle(frame)
 
     def draw_circle(self, frame):
+        oframe = np.copy(frame)
         for key in self.path_list:
             radius_factor = 1
             for point in self.path_list[key].path:
                 color = Palette.choose_color(key)
                 radius = math.ceil(self.radius * radius_factor)
                 cv2.circle(
-                    frame,
+                    oframe,
                     tuple(point.astype(int)),
                     radius=radius,
                     color=color,
                     thickness=self.thickness)
                 radius_factor = radius_factor * 0.95
-        return frame
+        return oframe
 
 from queue import Queue
 class PathList:
